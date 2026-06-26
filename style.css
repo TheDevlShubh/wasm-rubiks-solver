@@ -1,0 +1,69 @@
+/* Basic page setup */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* This creates the main 4x3 grid for the unfolded cube */
+.cube-net {
+    display: grid;
+    grid-template-columns: 100px 100px 100px 100px; /* 4 columns */
+    grid-template-rows: 100px 100px 100px;          /* 3 rows */
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* Update the face to be a 3x3 mini-grid */
+.face {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+    grid-template-rows: repeat(3, 1fr);    /* 3 equal rows */
+    gap: 2px; /* The black plastic lines between stickers */
+    background-color: black; 
+    border: 2px solid black;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* The style for the individual 54 smaller squares */
+.sticker {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* Add a little hover effect so we know it's clickable */
+.sticker:hover {
+    opacity: 0.8;
+}
+
+/* Position each face in the grid */
+#face-U { grid-column: 2; grid-row: 1; }
+#face-L { grid-column: 1; grid-row: 2; }
+#face-F { grid-column: 2; grid-row: 2; }
+#face-R { grid-column: 3; grid-row: 2; }
+#face-B { grid-column: 4; grid-row: 2; }
+#face-D { grid-column: 2; grid-row: 3; }

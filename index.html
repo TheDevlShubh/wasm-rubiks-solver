@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My C++ Rubik's Cube Solver</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.cubing.net/js/cubing/twisty" type="module" defer></script>
+    
+    <style>
+        /* A little extra CSS to make the 3D player look good */
+        #main-player {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: none; /* Hide it until we have a solution */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Rubik's Cube Solver</h1>
+        
+        <div class="cube-net">
+            <div id="face-U" class="face"></div>
+            <div id="face-L" class="face"></div>
+            <div id="face-F" class="face"></div>
+            <div id="face-R" class="face"></div>
+            <div id="face-B" class="face"></div>
+            <div id="face-D" class="face"></div>
+        </div>
+        
+        <button id="scrambleBtn" style="background-color: #dc3545; margin-right: 10px;">Random Scramble</button>
+        <button id="solveBtn">Calculate Solution</button>
+        
+        <h3 id="solutionOutput">Solution will appear here...</h3>
+
+        <twisty-player id="main-player" puzzle="3x3x3" control-panel="bottom-row"></twisty-player>
+
+    </div>
+
+    <script src="solver.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
